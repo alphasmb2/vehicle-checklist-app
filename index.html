@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Harian Toyota Hilux Commando Car</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+
+            <h1>🚗 Checklist Harian Toyota Hilux Commando Car</h1>
+        </header>
+        
+        <!-- Date and Time Information -->
+        <div class="datetime-info">
+            <div class="datetime-display">
+                <span class="date-label">📅 Tanggal Pemeriksaan:</span>
+                <span id="currentDate" class="date-value"></span>
+            </div>
+            <div class="datetime-display">
+                <span class="time-label">🕐 Waktu Pemeriksaan:</span>
+                <span id="currentTime" class="time-value"></span>
+            </div>
+        </div>
+        
+        <!-- Shift Information -->
+        <div class="shift-info">
+            <div class="shift-input-group">
+                <label for="shiftType">Shift:</label>
+                <select id="shiftType">
+                    <option value="PAGI">PAGI</option>
+                    <option value="MALAM">MALAM</option>
+                </select>
+            </div>
+            <div class="shift-input-group">
+                <label for="reguName">Nama Regu:</label>
+                <input type="text" id="reguName" placeholder="Masukkan nama regu...">
+            </div>
+            <div class="shift-input-group">
+                        <label for="personilName">Nama Personil:</label>
+                        <input type="text" id="personilName" placeholder="Masukkan nama personil...">
+                    </div>
+                    <div class="shift-input-group">
+                        <label for="personilSignature">Tanda Tangan Personil:</label>
+                        <canvas id="personilSignature" class="signature-canvas" width="200" height="80"></canvas>
+                        <div class="signature-controls">
+                            <button type="button" id="clearSignature" class="clear-signature-btn">Hapus</button>
+                        </div>
+                    </div>
+        </div>
+        
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Tambah item pemeriksaan Toyota Hilux..." maxlength="100">
+            <button id="addBtn" onclick="addTask()">➕</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">Total Item</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completedTasks">0</span>
+                <span class="stat-label">Selesai</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="damagedTasks">0</span>
+                <span class="stat-label">Bermasalah</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="progressPercentage">0%</span>
+                <span class="stat-label">Progress</span>
+            </div>
+        </div>
+        
+        <!-- History Section -->
+            <div class="history-section">
+                <div class="section-header">
+                    <h3>📋 Riwayat Checklist Harian</h3>
+                    <button id="toggleHistory" class="toggle-btn">Tampilkan Riwayat</button>
+                </div>
+                <div id="historyContainer" class="history-container" style="display: none;">
+                    <!-- Download Section -->
+                    <div class="download-section">
+                        <h4>📥 Download Riwayat Excel</h4>
+                        <div class="date-filter">
+                            <div class="date-input-group">
+                                <label for="startDate">Dari Tanggal:</label>
+                                <input type="date" id="startDate" class="date-input">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="endDate">Sampai Tanggal:</label>
+                                <input type="date" id="endDate" class="date-input">
+                            </div>
+                        </div>
+                        <button id="downloadExcel" class="download-btn">
+                            📊 Download Excel
+                        </button>
+                    </div>
+                    
+                    <div id="historyList" class="history-list">
+                        <p class="no-history">Belum ada riwayat checklist</p>
+                    </div>
+                    <button id="clearHistory" class="clear-history-btn">🗑️ Hapus Semua Riwayat</button>
+                </div>
+            </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterTasks('all')">Semua</button>
+            <button class="filter-btn" onclick="filterTasks('pending')">Belum Cek</button>
+            <button class="filter-btn" onclick="filterTasks('completed')">Sudah Cek</button>
+            <button class="filter-btn" onclick="filterTasks('damaged')">Bermasalah</button>
+        </div>
+        
+        <ul id="taskList" class="task-list">
+            <!-- Tasks will be added here dynamically -->
+        </ul>
+        
+        <div class="clear-section">
+            <button id="checkAll" onclick="checkAllTasks()">☑️ Centang Semua</button>
+            <button id="finishChecklist" onclick="finishChecklist()">✅ Selesai Men Check List</button>
+            <button id="resetDaily" onclick="resetDaily()">🔄 Reset Harian</button>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="navigation-section">
+            <a href="kelengkapan.html" class="nav-btn">📋 Checklist Kelengkapan</a>
+        </div>
+        
+        <div class="google-drive-section">
+            <button id="connectGoogleDrive" onclick="authorizeGoogleDrive()" style="display: none;">☁️ Hubungkan Google Drive</button>
+            <div id="driveStatus" class="drive-status"></div>
+        </div>
+    </div>
+    
+    <!-- SheetJS library for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

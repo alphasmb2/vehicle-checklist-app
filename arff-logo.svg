@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" width="200" height="250">
+  <!-- Shield background -->
+  <path d="M100 10 L175 40 L175 175 Q175 210 100 240 Q25 210 25 175 L25 40 Z" fill="#2c3e50" stroke="#f1c40f" stroke-width="4"/>
+  
+  <!-- ARFF text -->
+  <text x="100" y="40" text-anchor="middle" fill="#f1c40f" font-family="Arial, sans-serif" font-size="24" font-weight="bold">ARFF</text>
+  
+  <!-- Wings -->
+  <g transform="translate(100,60)">
+    <!-- Left wing -->
+    <path d="M-40 0 Q-60 -5 -70 0 Q-65 5 -60 8 Q-55 10 -50 9 Q-45 8 -40 5 Z" fill="#f1c40f"/>
+    <path d="M-40 3 Q-55 -3 -65 3 Q-60 6 -55 8 Q-50 9 -45 8 Q-42 6 -40 4 Z" fill="#f1c40f"/>
+    
+    <!-- Right wing -->
+    <path d="M40 0 Q60 -5 70 0 Q65 5 60 8 Q55 10 50 9 Q45 8 40 5 Z" fill="#f1c40f"/>
+    <path d="M40 3 Q55 -3 65 3 Q60 6 55 8 Q50 9 45 8 Q42 6 40 4 Z" fill="#f1c40f"/>
+    
+    <!-- Center torch -->
+    <rect x="-3" y="8" width="6" height="15" fill="#f1c40f"/>
+    <ellipse cx="0" cy="6" rx="5" ry="3" fill="#f1c40f"/>
+  </g>
+  
+  <!-- Crossed axes -->
+  <g transform="translate(100,120)">
+    <line x1="-20" y1="-10" x2="20" y2="10" stroke="#f1c40f" stroke-width="3"/>
+    <line x1="20" y1="-10" x2="-20" y2="10" stroke="#f1c40f" stroke-width="3"/>
+    <circle cx="-15" cy="-5" r="4" fill="#f1c40f"/>
+    <circle cx="15" cy="-5" r="4" fill="#f1c40f"/>
+    <circle cx="-15" cy="5" r="4" fill="#f1c40f"/>
+    <circle cx="15" cy="5" r="4" fill="#f1c40f"/>
+  </g>
+  
+  <!-- Rope circle -->
+  <circle cx="100" cy="150" r="25" fill="none" stroke="#f1c40f" stroke-width="3" stroke-dasharray="3,2"/>
+  
+  <!-- Firefighter helmet -->
+  <g transform="translate(100,150)">
+    <ellipse cx="0" cy="0" rx="12" ry="8" fill="#e74c3c"/>
+    <rect x="-12" y="-2" width="24" height="4" fill="white"/>
+    <rect x="-2" y="-8" width="4" height="6" fill="#2c3e50"/>
+  </g>
+  
+  <!-- Laurel branches -->
+  <g transform="translate(100,180)">
+    <!-- Left branch -->
+    <path d="M-20 0 Q-25 -5 -30 0 Q-25 5 -20 0" fill="#27ae60"/>
+    <path d="M-18 3 Q-23 -2 -28 3 Q-23 8 -18 3" fill="#27ae60"/>
+    
+    <!-- Right branch -->
+    <path d="M20 0 Q25 -5 30 0 Q25 5 20 0" fill="#27ae60"/>
+    <path d="M18 3 Q23 -2 28 3 Q23 8 18 3" fill="#27ae60"/>
+  </g>
+  
+  <!-- Bottom text -->
+  <text x="100" y="220" text-anchor="middle" fill="#f1c40f" font-family="Arial, sans-serif" font-size="10" font-weight="bold">PATI HAGNI KAPTI RAHAYU</text>
+</svg>
